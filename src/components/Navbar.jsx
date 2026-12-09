@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 const NAV_LINKS = [
-  { label: '01. Projects', href: '#projects' },
-  { label: '02. Experience', href: '#experience' },
-  { label: '03. Stack', href: '#skills' },
-  { label: '04. Education', href: '#credentials' },
-  { label: '05. Contact', href: '#contact' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Education', href: '#education' },
 ];
 
 function getInitialDark() {
@@ -19,38 +18,6 @@ function getInitialDark() {
 export default function Navbar() {
   const [dark, setDark] = useState(getInitialDark);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeHash, setActiveHash] = useState('');
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleMediaChange = () => {
-      if (!document.documentElement.getAttribute('data-theme')) {
-        setDark(media.matches);
-      }
-    };
-    media.addEventListener('change', handleMediaChange);
-    return () => media.removeEventListener('change', handleMediaChange);
-  }, []);
-
-  useEffect(() => {
-    const ids = NAV_LINKS.map((l) => l.href.slice(1));
-    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
-    if (!('IntersectionObserver' in window) || sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveHash(`#${entry.target.id}`);
-          }
-        });
-      },
-      { rootMargin: '-25% 0px -60% 0px' }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
-  }, []);
 
   const toggleTheme = () => {
     const nextDark = !dark;
@@ -65,75 +32,83 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[var(--bg)] border-b-[3px] border-[var(--border)]">
-      <div className="max-w-[1160px] mx-auto px-6 h-[70px] flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 bg-[var(--bg)] border-b-2 border-[var(--border)]">
+      <div className="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
         <a
           href="#top"
-          className="group inline-flex items-center gap-3 font-display font-bold text-[1.15rem] tracking-[-0.02em] text-[var(--ink)]"
+          className="group inline-flex items-center gap-2.5 font-display font-bold text-base tracking-tight text-[var(--ink)]"
         >
-          <span className="inline-grid place-items-center w-[38px] h-[38px] bg-[var(--yellow)] text-[#0B0B0C] border-[2.5px] border-[var(--border)] shadow-[3px_3px_0_var(--shadow)] font-mono font-bold text-[0.95rem] transition-all duration-100 group-hover:translate-x-[2px] group-hover:translate-y-[2px] group-hover:shadow-[1px_1px_0_var(--shadow)] rounded-none">
+          <span className="inline-grid place-items-center w-8 h-8 bg-[var(--yellow)] text-[#0B0B0C] border-2 border-[var(--border)] shadow-[2px_2px_0_var(--shadow)] font-mono text-xs font-bold transition-all duration-100 group-hover:translate-x-[1px] group-hover:translate-y-[1px] group-hover:shadow-none">
             AM
           </span>
-          <span>AYUSH MISHRA</span>
+          <span className="tracking-tight">AYUSH.MISHRA</span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-1.5" aria-label="Primary">
-          {NAV_LINKS.map((link) => {
-            const isActive = activeHash === link.href;
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`font-mono text-[0.82rem] font-semibold uppercase tracking-[0.03em] px-3 py-2 border-2 transition-colors duration-100 rounded-none ${
-                  isActive
-                    ? 'bg-[var(--yellow)] text-[#0B0B0C] border-[var(--border)]'
-                    : 'border-transparent text-[var(--ink)] hover:bg-[var(--yellow)] hover:text-[#0B0B0C] hover:border-[var(--border)]'
-                }`}
-              >
-                {link.label}
-              </a>
-            );
-          })}
+        <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="font-mono text-xs font-semibold uppercase tracking-wide px-3 py-1.5 border-2 border-transparent text-[var(--ink)] hover:bg-[var(--yellow)] hover:text-[#0B0B0C] hover:border-[var(--border)] transition-colors duration-100"
+            >
+              {link.label}
+            </a>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle color theme"
-            className="nb-icon-btn"
+            className="nb-btn bg-[var(--surface)] text-[var(--ink)] px-3 py-1.5"
           >
-            <span>{dark ? 'LIGHT' : 'DARK'}</span>
+            {dark ? 'Light' : 'Dark'}
           </button>
+
+          <a
+            href="#contact"
+            className="hidden sm:inline-flex nb-btn bg-[var(--coral)] text-[#0B0B0C] px-3.5 py-1.5"
+          >
+            Contact
+          </a>
 
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
-            aria-controls="mobile-drawer"
-            className="nb-icon-btn md:hidden"
+            aria-controls="mobile-menu"
+            className="nb-btn md:hidden bg-[var(--surface)] text-[var(--ink)] px-3 py-1.5"
           >
-            {menuOpen ? 'CLOSE' : 'MENU'}
+            {menuOpen ? 'Close' : 'Menu'}
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div
-          id="mobile-drawer"
-          className="md:hidden border-t-[2.5px] border-[var(--border)] bg-[var(--surface)] px-6 pt-4 pb-5 grid gap-2.5"
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile"
+          className="md:hidden border-t-2 border-[var(--border)] bg-[var(--surface)] px-5 py-3 grid gap-2"
         >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="block font-mono text-[0.9rem] font-bold uppercase px-3.5 py-3 bg-[var(--bg)] text-[var(--ink)] border-2 border-[var(--border)] shadow-[3px_3px_0_var(--shadow)] hover:bg-[var(--yellow)] hover:text-[#0B0B0C] transition-colors duration-100 rounded-none"
+              className="block font-mono text-xs font-bold uppercase px-3 py-2 bg-[var(--bg)] text-[var(--ink)] border-2 border-[var(--border)] hover:bg-[var(--yellow)] hover:text-[#0B0B0C]"
             >
               {link.label}
             </a>
           ))}
-        </div>
+          <a
+            href="#contact"
+            onClick={() => setMenuOpen(false)}
+            className="nb-btn w-full bg-[var(--coral)] text-[#0B0B0C]"
+          >
+            Contact
+          </a>
+        </nav>
       )}
     </header>
   );

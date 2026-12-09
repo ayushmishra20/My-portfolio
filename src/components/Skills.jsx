@@ -1,8 +1,8 @@
-const SKILL_LAYERS = [
+const SKILL_GROUPS = [
   {
-    code: 'LAYER 01',
+    code: '01 // CORE',
     title: 'Languages & Web',
-    headClass: 'bg-[var(--yellow)] text-[#0B0B0C]',
+    accent: 'bg-[var(--yellow)] text-[#0B0B0C]',
     items: [
       'Python',
       'Java',
@@ -16,9 +16,9 @@ const SKILL_LAYERS = [
     ],
   },
   {
-    code: 'LAYER 02',
+    code: '02 // INTELLIGENCE',
     title: 'AI, ML & Data Science',
-    headClass: 'bg-[var(--mint)] text-[#0B0B0C]',
+    accent: 'bg-[var(--mint)] text-[#0B0B0C]',
     items: [
       'PyTorch',
       'TensorFlow / CNNs',
@@ -30,9 +30,9 @@ const SKILL_LAYERS = [
     ],
   },
   {
-    code: 'LAYER 03',
+    code: '03 // INFRA',
     title: 'Databases, MLOps & Cloud',
-    headClass: 'bg-[var(--cobalt)] text-white',
+    accent: 'bg-[var(--cobalt)] text-white',
     items: [
       'PostgreSQL',
       'MySQL',
@@ -50,47 +50,35 @@ const SKILL_LAYERS = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="pt-16 md:pt-[84px]">
-      <div className="max-w-[1160px] mx-auto px-6">
-        <div className="flex items-end justify-between flex-wrap gap-4 mb-8 pb-3.5 border-b-[3px] border-[var(--border)]">
-          <div className="flex items-center gap-3.5 flex-wrap">
-            <span className="font-mono text-[0.9rem] font-bold px-2.5 py-1.5 bg-[var(--coral)] text-[#0B0B0C] border-[2.5px] border-[var(--border)] shadow-[3px_3px_0_var(--shadow)] rounded-none">
-              03
-            </span>
-            <h2 className="font-display text-[clamp(1.9rem,4vw,2.75rem)] font-bold tracking-[-0.03em] uppercase leading-none text-[var(--ink)]">
+    <section id="skills" className="py-12 md:py-16 border-b-2 border-[var(--border)] bg-[var(--surface-alt)]">
+      <div className="max-w-5xl mx-auto px-5">
+        <div className="flex items-end justify-between flex-wrap gap-3 mb-8 pb-3 border-b-2 border-[var(--border)]">
+          <div className="flex items-center gap-3">
+            <span className="nb-sec-num bg-[var(--coral)] text-[#0B0B0C]">03</span>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[var(--ink)]">
               Technical Stack
             </h2>
           </div>
-          <span className="font-mono text-[0.82rem] text-[var(--muted)] uppercase tracking-[0.04em]">
-            Tools, Frameworks &amp; Production Infrastructure
+          <span className="font-mono text-xs uppercase text-[var(--muted)]">
+            Languages, AI/ML &amp; Infrastructure
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {SKILL_LAYERS.map((layer) => (
-            <article
-              key={layer.code}
-              className="bg-[var(--surface)] border-[3px] border-[var(--border)] shadow-[6px_6px_0_var(--shadow)] flex flex-col rounded-none"
-            >
-              <div
-                className={`${layer.headClass} px-5 py-4 border-b-[3px] border-[var(--border)]`}
-              >
-                <span className="font-mono text-[0.72rem] font-bold tracking-[0.08em] uppercase opacity-85 block mb-1">
-                  {layer.code}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {SKILL_GROUPS.map((group) => (
+            <article key={group.title} className="nb-card flex flex-col overflow-hidden">
+              <div className={`${group.accent} px-4 py-3.5 border-b-2 border-[var(--border)]`}>
+                <span className="block font-mono text-[11px] font-bold tracking-wider uppercase opacity-80 mb-0.5">
+                  {group.code}
                 </span>
-                <h3 className="font-display text-[1.2rem] font-bold uppercase">
-                  {layer.title}
-                </h3>
+                <h3 className="font-display text-lg font-bold uppercase">{group.title}</h3>
               </div>
-
-              <div className="p-5 flex-1">
-                <div className="flex flex-wrap gap-2">
-                  {layer.items.map((item) => (
-                    <span key={item} className="nb-chip">
-                      {item}
-                    </span>
-                  ))}
-                </div>
+              <div className="p-4 flex-1 flex flex-wrap content-start gap-2 bg-[var(--surface)]">
+                {group.items.map((item) => (
+                  <span key={item} className="nb-tag">
+                    {item}
+                  </span>
+                ))}
               </div>
             </article>
           ))}

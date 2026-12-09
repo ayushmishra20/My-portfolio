@@ -4,14 +4,12 @@
 
 :root {
   --bg: #F5F3EE;
-  --dot: rgba(11, 11, 12, 0.14);
   --surface: #FFFFFF;
-  --surface-alt: #ECEAE2;
+  --surface-alt: #EAE6DC;
   --ink: #0B0B0C;
-  --muted: #3C3D42;
+  --muted: #42444B;
   --border: #0B0B0C;
   --shadow: #0B0B0C;
-
   --yellow: #FFE500;
   --cobalt: #2346FF;
   --mint: #2CE59B;
@@ -21,11 +19,10 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0E1015;
-    --dot: rgba(244, 242, 236, 0.10);
-    --surface: #171A21;
-    --surface-alt: #222631;
+    --surface: #161922;
+    --surface-alt: #1F2430;
     --ink: #F4F2EC;
-    --muted: #B6B9C4;
+    --muted: #B0B5C2;
     --border: #F4F2EC;
     --shadow: #2346FF;
   }
@@ -33,11 +30,10 @@
 
 :root[data-theme="dark"] {
   --bg: #0E1015;
-  --dot: rgba(244, 242, 236, 0.10);
-  --surface: #171A21;
-  --surface-alt: #222631;
+  --surface: #161922;
+  --surface-alt: #1F2430;
   --ink: #F4F2EC;
-  --muted: #B6B9C4;
+  --muted: #B0B5C2;
   --border: #F4F2EC;
   --shadow: #2346FF;
 }
@@ -45,65 +41,54 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+    scroll-padding-top: 76px;
   }
 
   body {
     margin: 0;
     background-color: var(--bg);
-    background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
-    background-size: 24px 24px;
     color: var(--ink);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
     line-height: 1.6;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
+  ::selection {
+    background: var(--yellow);
+    color: #0B0B0C;
+  }
+
   :focus-visible {
-    outline: 3px solid var(--cobalt);
-    outline-offset: 3px;
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
   }
 }
 
 @layer components {
   .nb-btn {
-    @apply inline-flex items-center justify-center gap-2 font-mono text-[0.88rem] font-bold uppercase tracking-[0.03em] px-[22px] py-[13px] border-[2.5px] border-[var(--border)] shadow-[4px_4px_0_var(--shadow)] cursor-pointer rounded-none transition-all duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_var(--shadow)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none;
+    @apply inline-flex items-center justify-center gap-2 font-mono text-xs sm:text-sm font-bold uppercase tracking-wide px-4 py-2.5 border-2 border-[var(--border)] shadow-[3px_3px_0_var(--shadow)] rounded-none cursor-pointer transition-all duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_var(--shadow)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
   }
 
-  .nb-icon-btn {
-    @apply inline-flex items-center gap-2 font-mono text-[0.8rem] font-bold uppercase bg-[var(--surface)] text-[var(--ink)] border-[2.5px] border-[var(--border)] px-3 py-2 cursor-pointer shadow-[3px_3px_0_var(--shadow)] rounded-none transition-all duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_var(--shadow)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
+  .nb-card {
+    @apply bg-[var(--surface)] border-2 border-[var(--border)] shadow-[5px_5px_0_var(--shadow)] rounded-none;
   }
 
-  .nb-chip {
-    @apply inline-block font-mono text-[0.76rem] font-semibold px-[10px] py-[5px] bg-[var(--bg)] text-[var(--ink)] border-2 border-[var(--border)] rounded-none transition-colors duration-100 hover:bg-[var(--ink)] hover:text-[var(--bg)];
+  .nb-card-lift {
+    @apply bg-[var(--surface)] border-2 border-[var(--border)] shadow-[5px_5px_0_var(--shadow)] rounded-none transition-all duration-100 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[7px_7px_0_var(--shadow)];
   }
-}
 
-@keyframes ticker-scroll {
-  from {
-    transform: translateX(0);
+  .nb-tag {
+    @apply inline-block font-mono text-xs font-medium px-2.5 py-1 bg-[var(--surface-alt)] text-[var(--ink)] border border-[var(--border)] rounded-none transition-colors duration-100 hover:bg-[var(--ink)] hover:text-[var(--bg)];
   }
-  to {
-    transform: translateX(-50%);
+
+  .nb-sec-num {
+    @apply inline-block font-mono text-xs font-bold px-2 py-1 border-2 border-[var(--border)] shadow-[2px_2px_0_var(--shadow)] rounded-none;
   }
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: ticker-scroll 34s linear infinite;
-}
-
-.ticker:hover .ticker-track {
-  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .ticker-track {
-    animation: none;
   }
 }

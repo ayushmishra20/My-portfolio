@@ -1,127 +1,95 @@
-import { useState } from 'react';
-
-const EMAIL = 'officialayushmishra002@gmail.com';
-// TODO: Replace '#' below with your full LinkedIn profile URL ([INSERT_LINKEDIN_URL])
-const LINKEDIN_URL = '#';
+import { CopyEmailButton, EMAIL, GITHUB_URL, LINKEDIN_URL } from './CopyEmailButton';
 
 export default function Footer() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = () => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(EMAIL).then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1800);
-      });
-    } else {
-      window.location.href = `mailto:${EMAIL}`;
-    }
-  };
-
   return (
-    <>
-      <section
-        id="contact"
-        className="mt-24 bg-[var(--yellow)] text-[#0B0B0C] border-y-[3px] border-[var(--border)] py-[68px]"
-      >
-        <div className="max-w-[1160px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-9 items-center">
-          <div>
-            <h2 className="font-display text-[clamp(2.4rem,6vw,4.4rem)] font-bold leading-[0.94] tracking-[-0.04em] uppercase mb-[18px]">
-              Let&apos;s build
-              <br />
-              something real.
-            </h2>
-            <p className="text-[1.08rem] max-w-[44ch] mb-[26px] text-[#1F2024]">
-              Open to Applied AI/ML Engineering, Data Science, and Python Backend or Full-Stack
-              internships and roles. Always happy to connect with builders and hackathon teams.
-            </p>
-            <div className="flex flex-wrap gap-3.5">
+    <footer id="contact" className="py-12 md:py-16 bg-[var(--surface-alt)]">
+      <div className="max-w-5xl mx-auto px-5">
+        <div className="nb-card overflow-hidden grid grid-cols-1 md:grid-cols-[1.05fr_0.95fr]">
+          <div className="bg-[var(--yellow)] text-[#0B0B0C] p-6 sm:p-8 flex flex-col justify-between gap-6 border-b-2 md:border-b-0 md:border-r-2 border-[var(--border)]">
+            <div>
+              <span className="inline-block font-mono text-xs font-bold uppercase bg-[#0B0B0C] text-[var(--yellow)] px-2.5 py-1 mb-4">
+                05 // Connect
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight leading-[0.96] mb-3">
+                Let&apos;s build something real.
+              </h2>
+              <p className="text-sm sm:text-base text-[#1F2024]">
+                Open to Applied AI/ML Engineering, Data Science, and Python Backend or Full-Stack
+                internships and roles.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
               <a
                 href={`mailto:${EMAIL}`}
-                className="inline-flex items-center justify-center gap-2 font-mono text-[0.88rem] font-bold uppercase tracking-[0.03em] px-[22px] py-[13px] bg-[var(--cobalt)] text-white border-[2.5px] border-[#0B0B0C] shadow-[4px_4px_0_#0B0B0C] rounded-none transition-all duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_#0B0B0C] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none"
+                className="inline-flex items-center justify-center gap-2 font-mono text-xs sm:text-sm font-bold uppercase tracking-wide px-4 py-2.5 bg-[var(--cobalt)] text-white border-2 border-[#0B0B0C] shadow-[3px_3px_0_#0B0B0C] rounded-none transition-all duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_#0B0B0C] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
               >
                 Send Email -&gt;
               </a>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center justify-center gap-2 font-mono text-[0.88rem] font-bold uppercase tracking-[0.03em] px-[22px] py-[13px] bg-white text-[#0B0B0C] border-[2.5px] border-[#0B0B0C] shadow-[4px_4px_0_#0B0B0C] cursor-pointer rounded-none transition-all duration-100 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[1px_1px_0_#0B0B0C] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none"
-              >
-                {copied ? 'COPIED!' : 'Copy Email'}
-              </button>
+              <CopyEmailButton className="inline-flex items-center justify-center gap-2 font-mono text-xs sm:text-sm font-bold uppercase tracking-wide px-4 py-2.5 bg-white text-[#0B0B0C] border-2 border-[#0B0B0C] shadow-[3px_3px_0_#0B0B0C] rounded-none cursor-pointer transition-all duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_#0B0B0C] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none" />
             </div>
           </div>
 
-          <div className="bg-white text-[#0B0B0C] border-[3px] border-[#0B0B0C] shadow-[8px_8px_0_#0B0B0C] p-6 grid gap-3.5 rounded-none">
-            <div className="flex items-center justify-between gap-3 pb-3 border-b-2 border-[#0B0B0C] font-mono text-[0.85rem]">
-              <span className="font-bold uppercase text-[#4A4C54] shrink-0">Email</span>
-              <span className="font-semibold text-right break-all">
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="hover:underline underline-offset-[3px]"
-                >
+          <dl className="bg-[var(--surface)] text-[var(--ink)] divide-y-2 divide-[var(--border)] font-mono text-xs sm:text-sm flex flex-col justify-center">
+            <div className="p-4 sm:px-6 flex justify-between items-center gap-3">
+              <dt className="font-bold uppercase text-[var(--muted)] shrink-0">Email</dt>
+              <dd className="text-right break-all font-semibold">
+                <a href={`mailto:${EMAIL}`} className="hover:underline underline-offset-4">
                   {EMAIL}
                 </a>
-              </span>
+              </dd>
             </div>
-
-            <div className="flex items-center justify-between gap-3 pb-3 border-b-2 border-[#0B0B0C] font-mono text-[0.85rem]">
-              <span className="font-bold uppercase text-[#4A4C54] shrink-0">Phone</span>
-              <span className="font-semibold text-right break-all">
-                <a href="tel:+917991882235" className="hover:underline underline-offset-[3px]">
+            <div className="p-4 sm:px-6 flex justify-between items-center gap-3">
+              <dt className="font-bold uppercase text-[var(--muted)] shrink-0">Phone</dt>
+              <dd className="text-right font-semibold">
+                <a href="tel:+917991882235" className="hover:underline underline-offset-4">
                   +91-7991882235
                 </a>
-              </span>
+              </dd>
             </div>
-
-            <div className="flex items-center justify-between gap-3 pb-3 border-b-2 border-[#0B0B0C] font-mono text-[0.85rem]">
-              <span className="font-bold uppercase text-[#4A4C54] shrink-0">GitHub</span>
-              <span className="font-semibold text-right break-all">
+            <div className="p-4 sm:px-6 flex justify-between items-center gap-3">
+              <dt className="font-bold uppercase text-[var(--muted)] shrink-0">GitHub</dt>
+              <dd className="text-right break-all font-semibold">
                 <a
-                  href="https://github.com/ayushmishra20"
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:underline underline-offset-[3px]"
+                  className="hover:underline underline-offset-4"
                 >
                   github.com/ayushmishra20
                 </a>
-              </span>
+              </dd>
             </div>
-
-            <div className="flex items-center justify-between gap-3 pb-3 border-b-2 border-[#0B0B0C] font-mono text-[0.85rem]">
-              <span className="font-bold uppercase text-[#4A4C54] shrink-0">LinkedIn</span>
-              <span className="font-semibold text-right break-all">
-                {"www.linkedin.com/in/ayush-mishra-3a4842336/"}
+            <div className="p-4 sm:px-6 flex justify-between items-center gap-3">
+              <dt className="font-bold uppercase text-[var(--muted)] shrink-0">LinkedIn</dt>
+              <dd className="text-right font-semibold">
                 <a
-                  href={LINKEDIN_URL}
+                  href={"LINKEDIN_URL"}
                   target={LINKEDIN_URL === '#' ? undefined : '_blank'}
                   rel={LINKEDIN_URL === '#' ? undefined : 'noopener noreferrer'}
-                  className="hover:underline underline-offset-[3px]"
+                  className="hover:underline underline-offset-4"
                 >
                   Add LinkedIn URL
                 </a>
-              </span>
+              </dd>
             </div>
-
-            <div className="flex items-center justify-between gap-3 font-mono text-[0.85rem]">
-              <span className="font-bold uppercase text-[#4A4C54] shrink-0">Location</span>
-              <span className="font-semibold text-right">Mirzapur, Uttar Pradesh, India</span>
+            <div className="p-4 sm:px-6 flex justify-between items-center gap-3">
+              <dt className="font-bold uppercase text-[var(--muted)] shrink-0">Location</dt>
+              <dd className="text-right font-semibold">Mirzapur, UP, India</dd>
             </div>
-          </div>
+          </dl>
         </div>
-      </section>
 
-      <footer className="py-7 pb-9 font-mono text-[0.8rem] text-[var(--muted)]">
-        <div className="max-w-[1160px] mx-auto px-6 flex items-center justify-between flex-wrap gap-3.5">
-          <span>AYUSH MISHRA // MIRZAPUR, UTTAR PRADESH, INDIA</span>
+        <div className="mt-8 flex items-center justify-between flex-wrap gap-4 font-mono text-xs text-[var(--muted)]">
+          <span>Built by Ayush Mishra.</span>
           <a
             href="#top"
-            className="font-bold uppercase px-3 py-1.5 border-2 border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] shadow-[3px_3px_0_var(--shadow)] rounded-none transition-all duration-100 hover:bg-[var(--yellow)] hover:text-[#0B0B0C] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_var(--shadow)]"
+            className="font-bold uppercase px-3 py-1.5 border-2 border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] shadow-[2px_2px_0_var(--shadow)] hover:bg-[var(--yellow)] hover:text-[#0B0B0C] transition-colors duration-100"
           >
             Back to Top ^
           </a>
         </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   );
 }
